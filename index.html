@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amal Design — تصميم داخلي · الرياض</title>
+<meta name="description" content="Amal Design — استوديو تصميم داخلي في الرياض. تصميم وديكور وتشطيب وإشراف لمجالس وجلسات وفلل ومكاتب ومعارض. تجربة سينمائية واطلب استشارتك عبر واتساب." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0F0E0C;
+    --bg2:#14110D;
+    --panel:#16130F;
+    --ivory:#F2EDE3;
+    --ivory-dim:#C8C2B5;
+    --gold:#C9A24B;
+    --gold-lt:#E3C778;
+    --brown:#2A2018;
+    --line:rgba(242,237,227,.12);
+    --gold-line:rgba(201,162,75,.34);
+    --maxw:1280px;
+    --ar:'Tajawal',system-ui,sans-serif;
+    --lat:'Cormorant Garamond',Georgia,serif;
+    --glow:0 0 30px rgba(201,162,75,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html.noSmooth{scroll-behavior:auto}
+  body{
+    font-family:var(--ar);
+    background:var(--bg);
+    color:var(--ivory);
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* warm mesh + grain over the dark base */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60vw 60vw at 80% -10%, rgba(201,162,75,.07), transparent 60%),
+      radial-gradient(50vw 50vw at -10% 110%, rgba(42,32,24,.55), transparent 60%),
+      var(--bg2);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:screen;
+  }
+  .lat{font-family:var(--lat);letter-spacing:.012em}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px;position:relative;z-index:3}
+  section{position:relative;z-index:3}
+  .gold{color:var(--gold-lt)}
+
+  /* ---------- preloader ---------- */
+  #pre{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+  #pre.hide{opacity:0}
+  #pre .brand{font-family:var(--lat);font-size:clamp(30px,6vw,56px);letter-spacing:.04em;color:var(--ivory);position:relative}
+  #pre .brand b{color:var(--gold-lt);font-weight:500}
+  #pre .brand::after{content:"";position:absolute;right:0;bottom:-14px;height:2px;width:0;background:var(--gold);animation:loadline 1.2s ease forwards}
+  @keyframes loadline{to{width:100%}}
+
+  /* ---------- header ---------- */
+  header{position:fixed;top:0;right:0;left:0;z-index:900;transition:background .4s ease,box-shadow .4s ease,padding .4s ease;padding:22px 0}
+  header.scrolled{background:rgba(15,14,12,.72);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 var(--line);padding:13px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .logo{display:flex;flex-direction:column;line-height:1.12}
+  .logo b{font-family:var(--lat);font-weight:600;font-size:25px;letter-spacing:.04em;color:var(--gold-lt)}
+  .logo span{font-size:11px;letter-spacing:.16em;color:var(--ivory-dim)}
+  .menu-links{display:flex;align-items:center;gap:30px}
+  .menu-links a{font-size:14px;color:var(--ivory-dim);position:relative;transition:color .3s}
+  .menu-links a::after{content:"";position:absolute;right:0;bottom:-6px;height:1px;width:0;background:var(--gold);transition:width .35s ease}
+  .menu-links a:hover{color:var(--ivory)}
+  .menu-links a:hover::after{width:100%}
+  .wa-btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#15110A;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:var(--glow);transition:transform .3s,box-shadow .3s}
+  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(201,162,75,.45)}
+  .wa-btn svg{width:18px;height:18px}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;z-index:950}
+  .burger span{width:26px;height:2px;background:var(--ivory);border-radius:2px;transition:.3s}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* mobile slide menu */
+  .menu{position:fixed;top:0;bottom:0;right:0;left:auto;width:74%;max-width:320px;transform:translateX(106%);background:rgba(18,15,11,.97);backdrop-filter:blur(16px);z-index:940;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:40px 34px;transition:transform .45s cubic-bezier(.6,.02,.2,1);border-right:1px solid var(--gold-line)}
+  .menu.open{transform:translateX(0)}
+  .menu a{font-size:19px;color:var(--ivory);padding:13px 0;border-bottom:1px solid var(--line)}
+  .menu a.gold{color:var(--gold-lt)}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:.4s;z-index:930}
+  .overlay.show{opacity:1;visibility:visible}
+
+  /* ---------- scroll progress ---------- */
+  #progress{position:fixed;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));width:0;z-index:980;box-shadow:0 0 12px rgba(201,162,75,.6)}
+
+  /* ---------- HERO full-bleed ---------- */
+  .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+  .hero .bg{position:absolute;inset:0;z-index:0}
+  .hero .bg img{width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate;transform-origin:center}
+  @keyframes kenburns{0%{transform:scale(1.06) translate(0,0)}100%{transform:scale(1.18) translate(1.5%,-1.5%)}}
+  .hero .veil{position:absolute;inset:0;z-index:1;background:
+      linear-gradient(180deg, rgba(15,14,12,.55) 0%, rgba(15,14,12,.18) 32%, rgba(15,14,12,.55) 72%, rgba(15,14,12,.96) 100%);}
+  .hero .veil2{position:absolute;inset:0;z-index:1;background:radial-gradient(80% 60% at 50% 38%, transparent 40%, rgba(15,14,12,.55) 100%)}
+  .hero-inner{position:relative;z-index:3;text-align:center;padding:0 26px 12svh;max-width:900px}
+  .hero .eyebrow{font-family:var(--lat);font-size:clamp(15px,2.2vw,20px);letter-spacing:.34em;color:var(--gold-lt);text-transform:uppercase;margin-bottom:18px;opacity:0;animation:fadeUp 1s .3s ease forwards}
+  .hero h1{font-size:clamp(40px,8.4vw,98px);line-height:1.02;font-weight:800;letter-spacing:-.01em;text-shadow:0 8px 50px rgba(0,0,0,.6);opacity:0;animation:fadeUp 1.1s .5s ease forwards}
+  .hero h1 .ln{display:block}
+  .hero h1 em{font-family:var(--lat);font-style:italic;font-weight:500;color:var(--gold-lt)}
+  .hero p.sub{margin:24px auto 0;max-width:560px;color:var(--ivory-dim);font-size:clamp(15px,2vw,19px);opacity:0;animation:fadeUp 1.1s .75s ease forwards}
+  .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;opacity:0;animation:fadeUp 1.1s .95s ease forwards}
+  .btn-ghost{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold-line);color:var(--ivory);padding:13px 26px;border-radius:999px;font-size:15px;font-weight:500;transition:.3s;background:rgba(20,17,13,.35)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-lt);box-shadow:var(--glow)}
+  .btn-solid{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#15110A;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:700;box-shadow:var(--glow);transition:.3s}
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(201,162,75,.5)}
+  .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ivory-dim);font-size:11px;letter-spacing:.2em}
+  .scroll-cue .arrow{width:22px;height:34px;border:1px solid var(--gold-line);border-radius:14px;position:relative}
+  .scroll-cue .arrow::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:4px;border-radius:50%;background:var(--gold-lt);transform:translateX(-50%);animation:cue 1.6s ease-in-out infinite}
+  @keyframes cue{0%{top:7px;opacity:1}80%{top:20px;opacity:0}100%{opacity:0}}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .in .rv,.rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+  /* ---------- dramatic intro ---------- */
+  .intro{padding:clamp(90px,15vw,170px) 0}
+  .intro .kick{font-family:var(--lat);font-size:18px;letter-spacing:.28em;color:var(--gold-lt);text-transform:uppercase;margin-bottom:26px}
+  .intro h2{font-size:clamp(28px,5.4vw,62px);line-height:1.22;font-weight:700;max-width:18ch}
+  .intro h2 em{font-family:var(--lat);font-style:italic;color:var(--gold-lt);font-weight:500}
+  .intro .lead{margin-top:30px;max-width:62ch;color:var(--ivory-dim);font-size:clamp(16px,2.2vw,20px)}
+
+  /* ---------- horizontal projects gallery ---------- */
+  .stage{position:relative;background:linear-gradient(180deg,transparent,rgba(20,17,13,.5),transparent)}
+  .stage-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+  .stage-head h2{font-size:clamp(26px,4.6vw,50px);font-weight:800}
+  .stage-head h2 em{font-family:var(--lat);font-style:italic;color:var(--gold-lt);font-weight:500}
+  .stage-head p{color:var(--ivory-dim);max-width:42ch}
+  .h-scroll{display:flex;gap:26px;overflow-x:auto;padding:8px 30px 40px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+  .h-scroll::-webkit-scrollbar{height:6px}
+  .h-scroll::-webkit-scrollbar-thumb{background:var(--gold-line);border-radius:6px}
+  .pcard{position:relative;flex:0 0 auto;width:min(78vw,520px);height:clamp(380px,62vh,560px);border-radius:18px;overflow:hidden;scroll-snap-align:center;border:1px solid var(--line);box-shadow:0 30px 70px -36px rgba(0,0,0,.9)}
+  .pcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transform:scale(1.04)}
+  .pcard:hover img{transform:scale(1.12)}
+  .pcard .grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(15,14,12,.2) 58%,rgba(15,14,12,.92) 100%)}
+  .pcard .cap{position:absolute;right:24px;bottom:22px;left:24px;z-index:2}
+  .pcard .cap .tag{display:inline-block;font-size:11px;letter-spacing:.18em;color:var(--gold-lt);border:1px solid var(--gold-line);padding:4px 12px;border-radius:999px;margin-bottom:12px;background:rgba(15,14,12,.4)}
+  .pcard .cap h3{font-size:24px;font-weight:700}
+  .pcard .cap span{color:var(--ivory-dim);font-size:14px}
+  .h-hint{display:flex;align-items:center;gap:10px;color:var(--ivory-dim);font-size:13px;justify-content:flex-end;padding:0 30px}
+  .h-hint .dash{height:1px;width:46px;background:var(--gold-line)}
+
+  /* ---------- category cinematic scenes ---------- */
+  .scenes{position:relative}
+  .scene{position:relative;height:88svh;min-height:520px;display:flex;align-items:center;overflow:hidden}
+  .scene .bg{position:absolute;inset:0;z-index:0;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 6s ease}
+  .scene.in .bg{opacity:1;transform:scale(1.12)}
+  .scene .bg img{width:100%;height:100%;object-fit:cover}
+  .scene .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,14,12,.92) 0%,rgba(15,14,12,.62) 40%,rgba(15,14,12,.3) 75%,transparent 100%)}
+  .scene .veil-b{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,14,12,.4),transparent 30%,transparent 70%,rgba(15,14,12,.55))}
+  .scene .c{position:relative;z-index:3;max-width:var(--maxw);margin:0 auto;padding:0 30px;width:100%}
+  .scene .num{font-family:var(--lat);font-size:clamp(50px,11vw,150px);line-height:.8;color:rgba(201,162,75,.22);font-weight:600}
+  .scene h3{font-size:clamp(34px,7vw,76px);font-weight:800;margin-top:6px}
+  .scene h3 em{font-family:var(--lat);font-style:italic;color:var(--gold-lt);font-weight:500}
+  .scene p{margin-top:18px;max-width:46ch;color:var(--ivory-dim);font-size:clamp(15px,2.2vw,19px)}
+
+  /* ---------- why amal ---------- */
+  .why{padding:clamp(90px,14vw,160px) 0}
+  .why .top{text-align:center;margin-bottom:64px}
+  .why .top .kick{font-family:var(--lat);letter-spacing:.28em;color:var(--gold-lt);font-size:17px;text-transform:uppercase}
+  .why .top h2{font-size:clamp(28px,5vw,56px);font-weight:800;margin-top:14px}
+  .why .top h2 em{font-family:var(--lat);font-style:italic;color:var(--gold-lt);font-weight:500}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .why-card{position:relative;background:linear-gradient(160deg,rgba(22,19,15,.9),rgba(15,14,12,.6));border:1px solid var(--line);border-radius:18px;padding:42px 32px;transition:.4s;overflow:hidden}
+  .why-card::before{content:"";position:absolute;top:0;right:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:.4s}
+  .why-card:hover{transform:translateY(-6px);border-color:var(--gold-line);box-shadow:0 30px 60px -34px rgba(0,0,0,.9)}
+  .why-card:hover::before{opacity:1}
+  .why-card .ico{width:54px;height:54px;border-radius:14px;border:1px solid var(--gold-line);display:grid;place-items:center;color:var(--gold-lt);margin-bottom:22px;box-shadow:var(--glow)}
+  .why-card .ico svg{width:26px;height:26px}
+  .why-card h4{font-size:22px;font-weight:700;margin-bottom:10px}
+  .why-card p{color:var(--ivory-dim);font-size:15.5px}
+
+  /* ---------- journey ---------- */
+  .journey{padding:clamp(80px,12vw,140px) 0;background:linear-gradient(180deg,transparent,rgba(20,17,13,.45),transparent)}
+  .journey .top{text-align:center;margin-bottom:60px}
+  .journey .top .kick{font-family:var(--lat);letter-spacing:.28em;color:var(--gold-lt);font-size:17px;text-transform:uppercase}
+  .journey .top h2{font-size:clamp(26px,4.6vw,52px);font-weight:800;margin-top:12px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+  .step{position:relative;padding:34px 26px;border:1px solid var(--line);border-radius:16px;background:rgba(18,15,11,.5);transition:.4s}
+  .step:hover{border-color:var(--gold-line);transform:translateY(-5px)}
+  .step .n{font-family:var(--lat);font-size:46px;color:var(--gold-lt);line-height:1;font-weight:600}
+  .step h4{font-size:20px;font-weight:700;margin:14px 0 8px}
+  .step p{color:var(--ivory-dim);font-size:14.5px}
+  .step .line{position:absolute;top:50%;left:-12px;width:24px;height:1px;background:var(--gold-line)}
+
+  /* ---------- testimonials ---------- */
+  .quotes{padding:clamp(90px,13vw,150px) 0;text-align:center}
+  .quotes .kick{font-family:var(--lat);letter-spacing:.28em;color:var(--gold-lt);font-size:17px;text-transform:uppercase;margin-bottom:30px}
+  .q-wrap{position:relative;max-width:820px;margin:0 auto;min-height:230px}
+  .q{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 10px}
+  .q.active{opacity:1;position:relative}
+  .q .mark{font-family:var(--lat);font-size:90px;color:rgba(201,162,75,.4);line-height:.4;height:40px}
+  .q p{font-size:clamp(19px,3vw,28px);line-height:1.7;font-weight:500;font-family:var(--lat)}
+  .q .who{color:var(--gold-lt);font-size:14px;letter-spacing:.12em}
+  .q-stars{color:var(--gold-lt);letter-spacing:4px;font-size:18px}
+  .q-dots{display:flex;gap:10px;justify-content:center;margin-top:34px}
+  .q-dots button{width:9px;height:9px;border-radius:50%;border:0;background:var(--gold-line);cursor:pointer;transition:.3s;padding:0}
+  .q-dots button.on{background:var(--gold-lt);width:26px;border-radius:6px}
+
+  /* ---------- location ---------- */
+  .loc{position:relative;overflow:hidden}
+  .loc-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:480px}
+  .loc-img{position:relative;overflow:hidden}
+  .loc-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) contrast(1.04)}
+  .loc-img .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,14,12,.7),transparent 60%)}
+  .loc-info{background:linear-gradient(150deg,rgba(22,19,15,.95),rgba(15,14,12,.9));display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7vw,80px)}
+  .loc-info .kick{font-family:var(--lat);letter-spacing:.28em;color:var(--gold-lt);font-size:16px;text-transform:uppercase;margin-bottom:18px}
+  .loc-info h2{font-size:clamp(28px,4.6vw,48px);font-weight:800}
+  .loc-info h2 em{font-family:var(--lat);font-style:italic;color:var(--gold-lt);font-weight:500}
+  .loc-row{display:flex;align-items:flex-start;gap:14px;margin-top:26px;color:var(--ivory-dim)}
+  .loc-row svg{width:22px;height:22px;color:var(--gold-lt);flex:0 0 auto;margin-top:3px}
+  .loc-row b{color:var(--ivory);font-weight:700;display:block;font-size:16px}
+  .rate{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:rgba(201,162,75,.1);border:1px solid var(--gold-line);padding:10px 18px;border-radius:999px;color:var(--gold-lt);font-weight:700}
+  .rate .stars{letter-spacing:3px}
+
+  /* ---------- consultation / book ---------- */
+  .book{padding:clamp(90px,14vw,160px) 0;position:relative}
+  .book .panel{max-width:720px;margin:0 auto;background:linear-gradient(160deg,rgba(22,19,15,.95),rgba(15,14,12,.8));border:1px solid var(--gold-line);border-radius:24px;padding:clamp(34px,6vw,64px);box-shadow:0 40px 90px -50px rgba(0,0,0,.9)}
+  .book .top{text-align:center;margin-bottom:38px}
+  .book .top .kick{font-family:var(--lat);letter-spacing:.28em;color:var(--gold-lt);font-size:16px;text-transform:uppercase}
+  .book .top h2{font-size:clamp(28px,5vw,52px);font-weight:800;margin-top:12px}
+  .book .top p{color:var(--ivory-dim);margin-top:14px}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-size:14px;color:var(--ivory-dim);margin-bottom:9px;letter-spacing:.02em}
+  .field input,.field select,.field textarea{width:100%;background:rgba(15,14,12,.7);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ivory);font-family:var(--ar);font-size:15.5px;transition:.3s;outline:none}
+  .field textarea{resize:vertical;min-height:110px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:var(--glow)}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%23C9A24B' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 16px center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .send{width:100%;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:11px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#15110A;padding:16px;border-radius:14px;font-weight:700;font-size:16px;border:0;cursor:pointer;box-shadow:var(--glow);transition:.3s;font-family:var(--ar)}
+  .send:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(201,162,75,.5)}
+  .send svg{width:20px;height:20px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:60px 0 40px;position:relative}
+  .foot{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+  .foot .logo b{font-family:var(--lat);font-size:30px;color:var(--gold-lt)}
+  .foot .logo span{font-size:12px;letter-spacing:.18em;color:var(--ivory-dim)}
+  .foot .links{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+  .foot .links a{color:var(--ivory-dim);font-size:14px;transition:.3s}
+  .foot .links a:hover{color:var(--gold-lt)}
+  .foot .cr{color:rgba(200,194,181,.6);font-size:13px;margin-top:8px}
+  .foot .cr a{color:var(--gold-lt)}
+  .foot .by{color:rgba(200,194,181,.7);font-size:13.5px}
+  .foot .by a{color:var(--gold-lt);font-weight:700}
+
+  /* ---------- floating whatsapp ---------- */
+  .fab{position:fixed;bottom:24px;left:24px;z-index:920;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.4);transition:transform .3s;animation:fabpulse 2.6s ease-in-out infinite}
+  .fab:hover{transform:scale(1.08)}
+  .fab svg{width:30px;height:30px}
+  @keyframes fabpulse{0%,100%{box-shadow:0 12px 30px rgba(37,211,102,.4)}50%{box-shadow:0 12px 44px rgba(37,211,102,.7)}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .menu-links,.nav .wa-btn.desk{display:none}
+    .burger{display:flex}
+    .why-grid{grid-template-columns:1fr;gap:18px}
+    .steps{grid-template-columns:1fr 1fr}
+    .loc-grid{grid-template-columns:1fr}
+    .loc-img{min-height:300px}
+    .grid2{grid-template-columns:1fr}
+    .scene .veil{background:linear-gradient(180deg,rgba(15,14,12,.55),rgba(15,14,12,.4) 40%,rgba(15,14,12,.92))}
+  }
+  @media (max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .wrap{padding:0 20px}
+    .h-scroll{padding-left:20px;padding-right:20px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .hero .bg img{transform:none}
+    .rv{opacity:1!important;transform:none!important}
+    .scene .bg{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- preloader -->
+<div id="pre"><div class="brand lat">Amal<b> Design</b></div></div>
+
+<!-- scroll progress -->
+<div id="progress"></div>
+
+<!-- header -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <b class="lat">Amal Design</b>
+      <span>تصميم داخلي · الرياض</span>
+    </a>
+    <nav class="menu-links">
+      <a href="#projects">المشاريع</a>
+      <a href="#categories">الفئات</a>
+      <a href="#why">لماذا أمل</a>
+      <a href="#journey">رحلة العمل</a>
+      <a href="#location">الموقع</a>
+    </nav>
+    <a href="https://wa.me/966557474344" target="_blank" rel="noopener" class="wa-btn desk">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      واتساب
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="overlay" id="overlay"></div>
+<nav class="menu" id="menu">
+  <a href="#projects">المشاريع</a>
+  <a href="#categories">الفئات</a>
+  <a href="#why">لماذا أمل</a>
+  <a href="#journey">رحلة العمل</a>
+  <a href="#quotes">آراء العملاء</a>
+  <a href="#location">الموقع والدوام</a>
+  <a href="#book" class="gold">اطلب استشارة</a>
+</nav>
+
+<span id="top"></span>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="bg"><img src="assets/img/hero-majlis.jpg" alt="مجلس فخم بتصميم أمل" /></div>
+  <div class="veil"></div>
+  <div class="veil2"></div>
+  <div class="hero-inner">
+    <div class="eyebrow lat">Interior Studio · Riyadh</div>
+    <h1>
+      <span class="ln">نُصمّم المساحات</span>
+      <span class="ln">التي <em>تُروى</em> كحكاية</span>
+    </h1>
+    <p class="sub">استوديو تصميم داخلي في الرياض — مجالس وجلسات وفلل ومكاتب ومعارض، تُبنى تفصيلةً تفصيلة بإحساسٍ سينمائي.</p>
+    <div class="cta-row">
+      <a href="#book" class="btn-solid">اطلب استشارة</a>
+      <a href="#projects" class="btn-ghost">شاهد المشاريع</a>
+    </div>
+  </div>
+  <a href="#intro" class="scroll-cue"><span>اكتشف</span><span class="arrow"></span></a>
+</section>
+
+<!-- dramatic intro -->
+<section class="intro" id="intro">
+  <div class="wrap">
+    <div class="kick lat rv">Amal Design</div>
+    <h2 class="rv d1">المساحة الفاخرة ليست أثاثاً يُجمَع، بل <em>أثرٌ</em> يُترك — ضوءٌ، خامة، ونسبٌ تُقاس بعناية.</h2>
+    <p class="lead rv d2">في أمل ديزاين نحوّل المجالس والجلسات والفلل والمكاتب والمعارض إلى تجارب تُحاكي شخصية أصحابها. نبدأ من الإحساس، ونُتقن التشطيب، ونُشرف حتى آخر تفصيلة في الرياض.</p>
+  </div>
+</section>
+
+<!-- horizontal projects gallery -->
+<section class="stage" id="projects">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="rv">
+        <h2>مشاريع تمرّ <em>كمشاهد</em></h2>
+      </div>
+      <p class="rv d1">لقطات من أعمالنا في التصميم الداخلي والديكور والتشطيب — مرّر أفقياً لتتنقّل بين المشاهد.</p>
+    </div>
+  </div>
+  <div class="h-scroll" id="hscroll">
+    <article class="pcard"><img src="assets/img/interior-living.jpg" alt="جلسة معيشة"><div class="grad"></div><div class="cap"><span class="tag">جلسات</span><h3>جلسة معيشة دافئة</h3><span>توازن الخامات والإضاءة</span></div></article>
+    <article class="pcard"><img src="assets/img/interior-marble.jpg" alt="تفاصيل رخام"><div class="grad"></div><div class="cap"><span class="tag">تفاصيل</span><h3>رخام وخطوط نظيفة</h3><span>فخامة هادئة بالتفصيل</span></div></article>
+    <article class="pcard"><img src="assets/img/interior-office.jpg" alt="مكتب"><div class="grad"></div><div class="cap"><span class="tag">مكاتب</span><h3>مكتب بحضور راقٍ</h3><span>مساحة عمل تعكس الهوية</span></div></article>
+    <article class="pcard"><img src="assets/img/interior-lounge.jpg" alt="لاونج"><div class="grad"></div><div class="cap"><span class="tag">جلسات</span><h3>لاونج مسائي</h3><span>عمقٌ لوني وإضاءة درامية</span></div></article>
+    <article class="pcard"><img src="assets/img/detail-wall.jpg" alt="تفاصيل جدارية"><div class="grad"></div><div class="cap"><span class="tag">تفاصيل</span><h3>جدارٌ يحكي</h3><span>ملمسٌ وعمقٌ في الخلفية</span></div></article>
+    <article class="pcard"><img src="assets/img/interior-showroom.jpg" alt="معرض"><div class="grad"></div><div class="cap"><span class="tag">معارض</span><h3>معرضٌ يبيع بالإحساس</h3><span>عرضٌ يبرز المنتج</span></div></article>
+    <article class="pcard"><img src="assets/img/hero-majlis.jpg" alt="مجلس فخم"><div class="grad"></div><div class="cap"><span class="tag">مجالس</span><h3>مجلسٌ بنجفٍ فخم</h3><span>حضورٌ يليق بالضيافة</span></div></article>
+  </div>
+  <div class="h-hint"><span>اسحب لاستعراض المزيد</span><span class="dash"></span></div>
+</section>
+
+<!-- category cinematic scenes -->
+<div class="scenes" id="categories">
+  <section class="scene" id="cat1">
+    <div class="bg"><img src="assets/img/hero-majlis.jpg" alt="مجالس"></div>
+    <div class="veil"></div><div class="veil-b"></div>
+    <div class="c">
+      <div class="num lat rv">01</div>
+      <h3 class="rv d1">مجالس <em>تليق بالضيافة</em></h3>
+      <p class="rv d2">مجالس عربية فاخرة بإضاءة محسوبة وخاماتٍ دافئة — مساحةٌ تستقبل الضيف بحضورٍ لا يُنسى.</p>
+    </div>
+  </section>
+  <section class="scene" id="cat2">
+    <div class="bg"><img src="assets/img/interior-lounge.jpg" alt="جلسات"></div>
+    <div class="veil"></div><div class="veil-b"></div>
+    <div class="c">
+      <div class="num lat rv">02</div>
+      <h3 class="rv d1">جلسات <em>تُريح العين</em></h3>
+      <p class="rv d2">جلسات معيشة ولاونج بتوازنٍ بين الراحة والأناقة — ألوانٌ عميقة وإضاءةٌ تصنع المزاج.</p>
+    </div>
+  </section>
+  <section class="scene" id="cat3">
+    <div class="bg"><img src="assets/img/interior-office.jpg" alt="مكاتب"></div>
+    <div class="veil"></div><div class="veil-b"></div>
+    <div class="c">
+      <div class="num lat rv">03</div>
+      <h3 class="rv d1">مكاتب <em>تعكس الهوية</em></h3>
+      <p class="rv d2">بيئات عمل ومعارض تجمع الوظيفة والجمال — تصميمٌ يرفع حضور علامتك ويُريح فريقك.</p>
+    </div>
+  </section>
+  <section class="scene" id="cat4">
+    <div class="bg"><img src="assets/img/detail-wall.jpg" alt="تفاصيل"></div>
+    <div class="veil"></div><div class="veil-b"></div>
+    <div class="c">
+      <div class="num lat rv">04</div>
+      <h3 class="rv d1">تفاصيل <em>تصنع الفرق</em></h3>
+      <p class="rv d2">الرخام، الخطوط النظيفة، والخامة الصحيحة — التفاصيل الدقيقة هي ما يحوّل المساحة إلى تحفة.</p>
+    </div>
+  </section>
+</div>
+
+<!-- why amal -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="top">
+      <div class="kick lat rv">لماذا أمل</div>
+      <h2 class="rv d1">ثلاثة أسبابٍ تجعل <em>أمل</em> خيارك</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.9H22l-6 4.3 2.3 7-6.3-4.4L5.7 20l2.3-7-6-4.3h7.6z"/></svg></div>
+        <h4>إحساسٌ بريميوم</h4>
+        <p>نصمّم بذوقٍ سينمائي يوازن الفخامة والراحة — كل مساحة تُروى كحكاية متكاملة.</p>
+      </div>
+      <div class="why-card rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <h4>تشطيبٌ وإشراف</h4>
+        <p>لا نكتفي بالرسم — نُتقن التشطيب ونُشرف على التنفيذ حتى آخر تفصيلة على أرض الواقع.</p>
+      </div>
+      <div class="why-card rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></div>
+        <h4>تفصيلٌ يخصّك</h4>
+        <p>نبدأ من شخصيتك وذوقك ومساحتك — تصميمٌ مفصّل عليك، لا قالبٌ مكرر.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- journey -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="top">
+      <div class="kick lat rv">رحلة العمل</div>
+      <h2 class="rv d1">من الفكرة إلى التسليم</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n lat">01</div><h4>استشارة</h4><p>نستمع لرؤيتك ومساحتك وميزانيتك، ونحدّد الاتجاه.</p></div>
+      <div class="step rv d1"><div class="n lat">02</div><h4>تصميم</h4><p>نُعدّ التصور والمخططات واختيار الخامات والإضاءة.</p><span class="line"></span></div>
+      <div class="step rv d2"><div class="n lat">03</div><h4>تنفيذ</h4><p>تشطيبٌ بإشرافٍ دقيق وجودةٍ على أرض الواقع.</p><span class="line"></span></div>
+      <div class="step rv d3"><div class="n lat">04</div><h4>تسليم</h4><p>نُسلّمك مساحةً جاهزة بتفاصيل مكتملة وإحساسٍ راقٍ.</p><span class="line"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- testimonials -->
+<section class="quotes" id="quotes">
+  <div class="wrap">
+    <div class="kick lat rv">آراء العملاء</div>
+    <div class="q-wrap rv d1">
+      <div class="q active">
+        <div class="mark lat">”</div>
+        <p>حوّلوا مجلسنا إلى مكانٍ نفتخر باستقبال ضيوفنا فيه — إحساسٌ راقٍ في كل تفصيلة.</p>
+        <div class="q-stars">★★★★★</div>
+        <div class="who">عميل في الرياض</div>
+      </div>
+      <div class="q">
+        <div class="mark lat">”</div>
+        <p>الإشراف على التنفيذ كان أهم ما ميّزهم؛ النتيجة طابقت التصميم تماماً.</p>
+        <div class="q-stars">★★★★★</div>
+        <div class="who">عميلة — فيلا سكنية</div>
+      </div>
+      <div class="q">
+        <div class="mark lat">”</div>
+        <p>مكتبنا صار يعكس هوية الشركة بشكلٍ احترافي وأنيق — شكراً أمل ديزاين.</p>
+        <div class="q-stars">★★★★★</div>
+        <div class="who">عميل — مكتب أعمال</div>
+      </div>
+    </div>
+    <div class="q-dots" id="qdots">
+      <button class="on" data-i="0" aria-label="رأي 1"></button>
+      <button data-i="1" aria-label="رأي 2"></button>
+      <button data-i="2" aria-label="رأي 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- location -->
+<section class="loc" id="location">
+  <div class="loc-grid">
+    <div class="loc-img">
+      <img src="assets/img/store.jpg" alt="مقر أمل ديزاين">
+      <div class="ov"></div>
+    </div>
+    <div class="loc-info">
+      <div class="kick lat rv">الموقع والدوام</div>
+      <h2 class="rv d1">تجدنا في <em>الرياض</em></h2>
+      <div class="loc-row rv d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.5-7-11a7 7 0 1114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><b>الرياض — حي القدس</b>مدينة الرياض، المملكة العربية السعودية</div>
+      </div>
+      <div class="loc-row rv d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <div><b>الدوام</b>السبت – الخميس · يُفضّل الحجز المسبق للاستشارة</div>
+      </div>
+      <div class="rate rv d2"><span class="stars">★★★★☆</span><span>تقييم 4.4</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- consultation -->
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="panel rv">
+      <div class="top">
+        <div class="kick lat">استشارة مجانية</div>
+        <h2>اطلب استشارة</h2>
+        <p>عبّئ بياناتك وسنصلك على واتساب لمناقشة مشروعك.</p>
+      </div>
+      <form id="bookForm" onsubmit="return false">
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input type="text" id="name" placeholder="اسمك الكريم" />
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="type">نوع المشروع</label>
+            <select id="type">
+              <option value="مجلس">مجلس</option>
+              <option value="فيلا">فيلا</option>
+              <option value="شقة">شقة</option>
+              <option value="مكتب">مكتب</option>
+              <option value="معرض">معرض</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="city">المدينة / الحي</label>
+            <input type="text" id="city" placeholder="مثال: الرياض — القدس" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">ملاحظة</label>
+          <textarea id="notes" placeholder="اكتب تفاصيل مشروعك أو سؤالك..."></textarea>
+        </div>
+        <button type="button" class="send" id="sendBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          أرسل الطلب عبر واتساب
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><b class="lat">Amal Design</b><span>تصميم داخلي · الرياض</span></a>
+    <div class="links">
+      <a href="#projects">المشاريع</a>
+      <a href="#categories">الفئات</a>
+      <a href="#why">لماذا أمل</a>
+      <a href="#location">الموقع</a>
+      <a href="#book">استشارة</a>
+    </div>
+    <div class="by">تصميم الموقع: <a href="https://az212z.github.io/ali-design/#services" target="_blank" rel="noopener">وَقْع · علي</a></div>
+    <div class="cr">© <span id="yr"></span> Amal Design — جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<!-- floating whatsapp -->
+<a href="https://wa.me/966557474344" target="_blank" rel="noopener" class="fab" aria-label="واتساب">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+(function(){
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // preloader
+  window.addEventListener('load', function(){
+    var pre = document.getElementById('pre');
+    pre.classList.add('hide');
+    setTimeout(function(){ pre.style.display='none'; }, 650);
+  });
+  // safety: hide preloader even if load is slow
+  setTimeout(function(){
+    var pre = document.getElementById('pre');
+    if(pre){ pre.classList.add('hide'); setTimeout(function(){pre.style.display='none';},650); }
+  }, 2600);
+
+  var hdr = document.getElementById('hdr');
+  var progress = document.getElementById('progress');
+
+  // header scroll state + progress bar
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    if(y > 40) hdr.classList.add('scrolled'); else hdr.classList.remove('scrolled');
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h>0 ? (y/h*100) : 0) + '%';
+    safetyReveal();
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile menu
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  var overlay = document.getElementById('overlay');
+  function closeMenu(){ menu.classList.remove('open'); overlay.classList.remove('show'); burger.classList.remove('open'); }
+  function toggleMenu(){
+    var open = menu.classList.toggle('open');
+    overlay.classList.toggle('show', open);
+    burger.classList.toggle('open', open);
+  }
+  burger.addEventListener('click', toggleMenu);
+  overlay.addEventListener('click', closeMenu);
+
+  // reveal via IntersectionObserver
+  var io = null;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); }
+      });
+    }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv, .scene').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv, .scene').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // safety net: reveal anything already in viewport
+  function safetyReveal(){
+    var vh = window.innerHeight;
+    document.querySelectorAll('.rv:not(.in), .scene:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < vh*0.92 && r.bottom > 0){ el.classList.add('in'); }
+    });
+  }
+
+  // smart anchor nav: reveal target + jump with header offset
+  function revealSection(t){
+    t.classList.add('in');
+    t.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id === '#' || id.length < 2) return;
+      var t = document.querySelector(id);
+      if(!t) return;
+      e.preventDefault();
+      closeMenu();
+      revealSection(t);
+      // reveal surrounding scene wrappers if needed
+      var par = t.closest('.scene'); if(par) revealSection(par);
+      document.documentElement.classList.add('noSmooth');
+      var off = 76;
+      var top = t.getBoundingClientRect().top + window.scrollY - off;
+      window.scrollTo(0, Math.max(0, top));
+      setTimeout(function(){ document.documentElement.classList.remove('noSmooth'); safetyReveal(); }, 60);
+    });
+  });
+
+  // horizontal projects: vertical wheel -> horizontal scroll when hovering
+  var hs = document.getElementById('hscroll');
+  if(hs){
+    hs.addEventListener('wheel', function(e){
+      if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+        var max = hs.scrollWidth - hs.clientWidth;
+        var atStart = hs.scrollLeft <= 0;
+        var atEnd = hs.scrollLeft >= max - 1;
+        // RTL: scrolling down moves content left
+        if(!((atStart && e.deltaY < 0) || (atEnd && e.deltaY > 0))){
+          // only hijack when there's room
+          hs.scrollLeft += e.deltaY;
+          if(hs.scrollLeft > 0 && hs.scrollLeft < max){ e.preventDefault(); }
+        }
+      }
+    }, {passive:false});
+  }
+
+  // testimonials slider
+  var qs = document.querySelectorAll('.q');
+  var dots = document.querySelectorAll('#qdots button');
+  var qi = 0, qTimer;
+  function showQ(i){
+    qs.forEach(function(q,n){ q.classList.toggle('active', n===i); });
+    dots.forEach(function(d,n){ d.classList.toggle('on', n===i); });
+    qi = i;
+  }
+  function nextQ(){ showQ((qi+1)%qs.length); }
+  dots.forEach(function(d){ d.addEventListener('click', function(){ showQ(+d.dataset.i); restart(); }); });
+  function restart(){ clearInterval(qTimer); qTimer = setInterval(nextQ, 5500); }
+  if(qs.length){ restart(); }
+
+  // consultation -> whatsapp
+  function sendBooking(){
+    var name = document.getElementById('name').value.trim();
+    var type = document.getElementById('type').value;
+    var city = document.getElementById('city').value.trim();
+    var notes = document.getElementById('notes').value.trim();
+    if(!name){ alert('فضلاً اكتب اسمك أولاً'); document.getElementById('name').focus(); return; }
+    var msg = "السلام عليكم، حابة أطلب استشارة:\n"+
+      "الاسم: "+name+"\n"+
+      "المشروع: "+type+"\n"+
+      "المدينة: "+(city||"—")+"\n"+
+      "ملاحظة: "+(notes||"—");
+    var url = "https://wa.me/966557474344?text="+encodeURIComponent(msg);
+    window.open(url, '_blank');
+  }
+  document.getElementById('sendBtn').addEventListener('click', sendBooking);
+
+  // reveal #book on load + run an initial safety pass
+  window.addEventListener('load', function(){
+    revealSection(document.getElementById('book'));
+    safetyReveal();
+  });
+  // immediate first pass (hero + intro)
+  setTimeout(safetyReveal, 120);
+  setTimeout(safetyReveal, 600);
+
+  // hard fallback: if a scene or rv never got revealed (IO/scroll failed),
+  // force-reveal everything so no section ever shows empty/black.
+  setTimeout(function(){
+    document.querySelectorAll('.scene:not(.in)').forEach(function(s){ s.classList.add('in'); });
+  }, 3000);
+})();
+</script>
+</body>
+</html>
